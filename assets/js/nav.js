@@ -39,4 +39,19 @@
     });
     document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
   });
+
+  // If the full menu doesn't fit on one line in this window, switch to the menu button.
+  const root = document.documentElement;
+  const inner = document.querySelector('.header-inner');
+  const nav = document.querySelector('.nav');
+  if (inner && nav && 'ResizeObserver' in window) {
+    const fit = () => {
+      root.classList.remove('nav-collapsed');
+      if (getComputedStyle(nav).display === 'none') return; // tablet/phone layout already
+      if (inner.scrollWidth > inner.clientWidth + 1) root.classList.add('nav-collapsed');
+    };
+    new ResizeObserver(fit).observe(inner);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
+  }
 })();

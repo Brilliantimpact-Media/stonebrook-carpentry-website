@@ -823,3 +823,17 @@ html:not(.nav-js) .has-menu:focus-within .submenu { opacity: 1; visibility: visi
   .hero h1 { font-size: min(clamp(3.1rem, 8.4vw, 7.2rem), 12.5vh); }
   .hero-sub { margin: .5em auto 1.4em; }
 }
+
+/* ---------- Header never wraps ----------
+   Menu items, phone and button always stay on one line. If the full menu can't fit
+   (Windows scrollbars and font rendering, browser zoom or larger text settings), nav.js
+   adds .nav-collapsed and the header switches to the menu button, same as on tablets. */
+.nav a, .nav-item, .header-phone, .header-cta .btn { white-space: nowrap; }
+.brand, .nav, .header-cta { flex: none; }
+.nav-collapsed .nav { display: none; }
+.nav-collapsed .menu-toggle { display: block; }
+.nav-collapsed .mobile-nav { display: grid; overflow: hidden; max-height: 0; transition: max-height .4s ease; background: var(--slate); }
+.nav-collapsed .mobile-nav.open { max-height: min(86vh, 1000px); overflow-y: auto; border-bottom: 3px solid var(--tan); }
+.nav-collapsed .mobile-nav a { padding: 15px var(--gutter); border-top: 1px solid rgba(255,255,255,.12); text-decoration: none; font-family: var(--semi); font-weight: 600; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; }
+.nav-collapsed .m-sub { display: grid; background: rgba(0,0,0,.16); }
+.nav-collapsed .mobile-nav .m-sub a { padding: 11px var(--gutter) 11px calc(var(--gutter) + 18px); border-top-color: rgba(255,255,255,.06); font-weight: 500; font-size: 1rem; letter-spacing: .03em; text-transform: none; color: rgba(255,255,255,.85); }
